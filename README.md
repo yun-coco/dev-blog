@@ -18,7 +18,17 @@ pnpm build
 pnpm preview
 ```
 
-글은 `src/content/posts/`에 Markdown 또는 MDX로 추가합니다. `hello-blog.md`는 발행과 검색을 확인하는 예시입니다.
+글은 `src/content/posts/`에 Markdown 또는 MDX로 추가합니다. `hello-blog.md`는 발행과 검색을 확인하는 예시입니다. `pnpm new-post <파일명>`으로 front matter가 채워진 새 글 파일을 만들 수 있습니다. `draft: true`인 글은 발행하지 않습니다.
+
+## 검증 명령
+
+```sh
+pnpm lint    # ESLint 검사
+pnpm check   # Astro 타입·글 front matter 검사
+pnpm build   # 정적 빌드와 Pagefind 검색 색인 생성
+```
+
+코드와 글 작성 규칙, 커밋·브랜치 규칙은 [CONTRIBUTING.md](CONTRIBUTING.md)를 참고하세요. 프로젝트 문서 안내는 [AGENTS.md](AGENTS.md)에 있습니다.
 
 ## Cloudflare Pages 연결
 
