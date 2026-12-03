@@ -10,7 +10,8 @@ const parser = new MarkdownIt();
 
 function stripInvalidXmlChars(str: string): string {
 	return str.replace(
-		// biome-ignore lint/suspicious/noControlCharactersInRegex: https://www.w3.org/TR/xml/#charsets
+		// XML에 넣을 수 없는 제어 문자를 지우려는 의도된 정규식: https://www.w3.org/TR/xml/#charsets
+		// eslint-disable-next-line no-control-regex
 		/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F\uFDD0-\uFDEF\uFFFE\uFFFF]/g,
 		"",
 	);

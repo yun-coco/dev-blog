@@ -1,0 +1,9 @@
+node_modules
+dist
+.astro
+pnpm-lock.yaml
+public
+
+# Biome 때와 같은 범위: CSS와 글(Markdown)은 포맷하지 않는다
+src/**/*.css
+src/content
