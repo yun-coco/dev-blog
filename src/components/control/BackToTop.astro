@@ -47,6 +47,8 @@ import { Icon } from "astro-icon/components";
 </style>
 
 <script is:raw is:inline>
+	// 위 버튼의 onclick에서 부르는 함수라 ESLint에는 안 쓰는 것처럼 보인다
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	function backToTop() {
 		window.scroll({ top: 0, behavior: "smooth" });
 	}
