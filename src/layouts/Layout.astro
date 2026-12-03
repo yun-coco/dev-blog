@@ -2,7 +2,7 @@
 import "../styles/site.css";
 import "../styles/variables.styl";
 import "../styles/markdown-extend.styl";
-
+import "katex/dist/katex.css";
 import ConfigCarrier from "@components/ConfigCarrier.astro";
 import { profileConfig, siteConfig } from "@/config";
 import {
@@ -17,7 +17,6 @@ import {
 import { defaultFavicons } from "../constants/icon";
 import type { Favicon } from "../types/config";
 import { pathsEqual, url } from "../utils/url-utils";
-import "katex/dist/katex.css";
 
 interface Props {
 	title?: string;
@@ -226,6 +225,13 @@ const bannerOffset =
 		// SizeObserverPlugin,
 		// ClickScrollPlugin
 	} from "overlayscrollbars";
+	import { siteConfig } from "../config";
+	import {
+		BANNER_HEIGHT,
+		BANNER_HEIGHT_EXTEND,
+		BANNER_HEIGHT_HOME,
+		MAIN_PANEL_OVERLAPS_BANNER_HEIGHT,
+	} from "../constants/constants";
 	import {
 		getHue,
 		getStoredTheme,
@@ -233,13 +239,6 @@ const bannerOffset =
 		setTheme,
 	} from "../utils/setting-utils";
 	import { pathsEqual, url } from "../utils/url-utils";
-	import {
-		BANNER_HEIGHT,
-		BANNER_HEIGHT_HOME,
-		BANNER_HEIGHT_EXTEND,
-		MAIN_PANEL_OVERLAPS_BANNER_HEIGHT,
-	} from "../constants/constants";
-	import { siteConfig } from "../config";
 
 	/* Preload fonts */
 	// (async function() {
@@ -563,8 +562,8 @@ function disableAnimation() {
 </script>
 
 <script>
-	import PhotoSwipeLightbox from "photoswipe/lightbox";
 	import "photoswipe/style.css";
+	import PhotoSwipeLightbox from "photoswipe/lightbox";
 
 	let lightbox: PhotoSwipeLightbox;
 	const pswp = import("photoswipe");

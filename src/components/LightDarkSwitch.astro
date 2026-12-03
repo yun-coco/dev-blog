@@ -1,7 +1,7 @@
 ---
-import { Icon } from "astro-icon/components";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
+import { Icon } from "astro-icon/components";
 ---
 
 <!-- z-50 make the panel higher than other float panels -->
@@ -79,12 +79,12 @@ import { i18n } from "@i18n/translation";
 
 <script>
 	import { AUTO_MODE, DARK_MODE, LIGHT_MODE } from "@constants/constants";
-	import type { LIGHT_DARK_MODE } from "@/types/config";
 	import {
 		applyThemeToDocument,
 		getStoredTheme,
 		setTheme,
 	} from "@utils/setting-utils";
+	import type { LIGHT_DARK_MODE } from "@/types/config";
 
 	const modes = [LIGHT_MODE, DARK_MODE, AUTO_MODE] as const;
 
