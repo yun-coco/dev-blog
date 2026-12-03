@@ -1,6 +1,7 @@
 import js from "@eslint/js";
 import { defineConfig, globalIgnores } from "eslint/config";
 import eslintPluginAstro from "eslint-plugin-astro";
+import simpleImportSort from "eslint-plugin-simple-import-sort";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
@@ -9,6 +10,27 @@ export default defineConfig([
 	js.configs.recommended,
 	tseslint.configs.recommended,
 	eslintPluginAstro.configs.recommended,
+	{
+		// Biome의 import 자동 정렬을 대신한다
+		plugins: {
+			"simple-import-sort": simpleImportSort,
+		},
+		rules: {
+			"simple-import-sort/imports": [
+				"error",
+				// 묶음 사이에 빈 줄을 넣지 않도록 한 묶음으로 둔다
+				{ groups: [["^\\u0000", "^node:", "^@?\\w", "^", "^\\."]] },
+			],
+			"simple-import-sort/exports": "error",
+		},
+	},
+	{
+		// 타입만 가져올 때는 import type을 쓴다 (Biome처럼 .astro는 제외)
+		files: ["**/*.ts"],
+		rules: {
+			"@typescript-eslint/consistent-type-imports": "error",
+		},
+	},
 	{
 		languageOptions: {
 			globals: {
