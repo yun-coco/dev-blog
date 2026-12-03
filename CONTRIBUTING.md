@@ -85,7 +85,7 @@
 | 작업 중 | `pnpm check`, 바꾼 파일에 ESLint 검사와 Prettier 포맷 |
 | 글만 바꿨을 때 | `pnpm check` (front matter 스키마 검사). 화면은 `pnpm dev`로 확인 |
 | 레이아웃·컴포넌트·설정(`astro.config.mjs` 등)을 바꿨을 때 | `pnpm check`와 `pnpm build` |
-| PR을 `main`에 머지하기 전 | `pnpm check`, `pnpm build`, Cloudflare Pages PR 미리보기에서 화면 확인 |
+| PR을 `main`에 머지하기 전 | `pnpm lint`, `pnpm check`, `pnpm build`, Cloudflare Pages PR 미리보기에서 화면 확인 |
 
 ## 커밋 컨벤션
 
