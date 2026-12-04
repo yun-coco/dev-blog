@@ -19,6 +19,8 @@
 
 Astro를 선택한 직접적인 이유는 **콘텐츠 관리부터 정적 발행까지 블로그에 필요한 기능이 갖춰져 있어 첫 공개까지 구현할 양을 줄일 수 있기 때문**이다. 빌드 시 만든 HTML에 본문이 들어 있어 검색 엔진이 읽기 쉽다는 점도 고려했다. Hugo와 Jekyll은 후보로 비교했으며, 각각을 제외할 별도 조건은 정하지 않았다.
 
+기본 디자인을 확인한 뒤 전환을 결정했다. Fuwari는 사이드바와 글 목록, Pagefind 검색과 단일 카테고리를 기본 제공한다. 화면은 Astro Theme Pure를 참고해 색상, 타이포그래피, 여백을 조정했다. 상위·하위 카테고리는 이후에 추가한다.
+
 #### 참고 실험 · AI 개발 토큰 비용
 
 Nolan Lawson은 Claude Code에 같은 포켓몬 도감 명세, 요청, 테스트를 주고 12개 프레임워크 조합으로 각각 5회 구현을 시도했다. 아래는 블로그 운영비와 별도로, 에이전트가 앱을 구현하고 검증하는 데 사용한 토큰을 API 단가로 환산한 1회 비용과 소요 시간의 중앙값이다.
@@ -38,8 +40,6 @@ Astro의 비용 중앙값은 Next.js보다 약 12% 낮았다. 생성된 소스�
 ### Cloudflare Pages를 고른 이유
 
 GitHub Pages와 Vercel도 후보였다. GitHub Pages는 GitHub와 함께 정적 사이트를 호스팅하기 쉽고, Vercel도 Git 연동과 PR 미리보기를 지원한다. 이번에는 **Astro의 정적 빌드 결과를 배포하고, PR에서 바뀐 글과 UI를 미리 확인하고, `main` 머지 후 자동 발행하는 흐름**을 Cloudflare Pages의 Git 연동으로 구성하기로 했다. 이 흐름에는 별도의 GitHub Actions 배포 워크플로가 필요 없다.
-
-기본 디자인을 확인한 뒤 전환을 결정했다. Fuwari는 사이드바와 글 목록, Pagefind 검색과 단일 카테고리를 기본 제공한다. 화면은 Astro Theme Pure를 참고해 색상, 타이포그래피, 여백을 조정했다. 상위·하위 카테고리는 이후에 추가한다.
 
 ## 구성과 세부 스펙
 
@@ -67,6 +67,6 @@ GitHub Pages와 Vercel도 후보였다. GitHub Pages는 GitHub와 함께 정적 
 
 - [구축 방향을 정한 ChatGPT 대화](https://chatgpt.com/share/6afd6c03-4e38-83e8-9f16-8dda49c05f06)
 - [로컬 실행 및 배포 설정](../README.md)
-- [AstroPaper v6](https://github.com/satnaing/astro-paper/tree/v6.0.0) · [Cloudflare Pages Git 연동](https://developers.cloudflare.com/pages/configuration/git-integration/) · [giscus](https://giscus.app/ko)
+- [Cloudflare Pages Git 연동](https://developers.cloudflare.com/pages/configuration/git-integration/) · [giscus](https://giscus.app/ko)
 
 - [Fuwari](https://github.com/saicaca/fuwari) · [Astro Theme Pure](https://github.com/cworld1/astro-theme-pure)

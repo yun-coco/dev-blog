@@ -38,43 +38,20 @@
 
 ## 코딩 컨벤션
 
-기존 Fuwari 코드의 스타일을 따른다. 포맷은 `.prettierrc.mjs`, 린트는 `eslint.config.mjs`가 정한다.
+기존 Fuwari 코드의 스타일을 따른다. 상세 규칙은 아래 문서에 있다.
+
+- [코드 작성](docs/convention/fe-convention-code.md): 변수·상수, 함수, 타입
+- [파일과 폴더](docs/convention/fe-convention-files-folders.md): 파일 이름, export·import, `src/` 폴더 구조
+- [단계별 문서와 버전](docs/convention/fe-convention-docs.md): 단계별 문서 폴더 구성, 문서 버전 올리는 규칙
 
 ### 포맷
 
+포맷은 `.prettierrc.mjs`, 린트는 `eslint.config.mjs`가 정한다.
+
 - 들여쓰기는 탭, 문자열은 큰따옴표(`"`)를 쓴다.
-- import 정렬은 ESLint가 한다. 직접 순서를 맞추지 않고 `node_modules/.bin/eslint --fix <파일>`로 정리한다.
+- import 정렬이 어긋나면 `node_modules/.bin/eslint --fix <파일>`로 고친다.
 - `pnpm format`은 `src/` 전체를 고친다. 작업 중에는 바꾼 파일만 검사하고 포맷한다: `node_modules/.bin/eslint <파일>`, `node_modules/.bin/prettier --write <파일>`
 - 검사·포맷 대상은 `src/`뿐이다. `src/` 밖(`scripts/` 등)은 보지 않는다. CSS 파일, `src/content/`, `public` 폴더는 Prettier가 포맷하지 않는다.
-
-### 네이밍
-
-- **PascalCase**: 컴포넌트 파일(`PostCard.astro`), 타입
-- **kebab-case**: 컴포넌트가 아닌 파일(`date-utils.ts`, `rehype-component-github-card.mjs`), 글 파일, 폴더
-- **camelCase**: 변수, 함수, 파라미터
-- **UPPER_SNAKE_CASE**: 모듈 최상위에서 선언하고 재할당하지 않는 상수. 함수 안의 `const`는 camelCase를 쓴다.
-- 함수 이름은 동사+명사로 짓는다. 예: `getSortedPosts`, `formatDateToYYYYMMDD`
-
-### 함수
-
-- `function` 선언을 쓴다. 기존 Fuwari 코드와 맞추기 위해서다.
-- 함수에는 짧은 JSDoc 주석을 단다.
-
-  ```typescript
-  /** 발행일 기준으로 글을 최신순 정렬해 돌려준다 */
-  export async function getSortedPosts() { ... }
-  ```
-
-### 타입
-
-- `any`는 쓰지 않는다.
-- 객체 모양도 `type`으로 정의한다. 기존 코드(`src/types/config.ts`)와 맞추기 위해서다.
-- 타입만 가져올 때는 `import type`을 쓴다. (ESLint는 `.ts` 파일만 검사하고 `.astro` 파일은 제외되어 있다.)
-
-### Import
-
-- 경로 별칭은 `tsconfig.json`에 정의된 것만 쓴다: `@components/*`, `@assets/*`, `@constants/*`, `@utils/*`, `@i18n/*`, `@layouts/*`, `@/*`
-- 같은 폴더 안의 파일은 상대 경로를 써도 된다.
 
 ## 검증 실행 범위
 
@@ -87,49 +64,6 @@
 | 레이아웃·컴포넌트·설정(`astro.config.mjs` 등)을 바꿨을 때 | `pnpm check`와 `pnpm build` |
 | PR을 `main`에 머지하기 전 | `pnpm lint`, `pnpm check`, `pnpm build`, Cloudflare Pages PR 미리보기에서 화면 확인 |
 
-## 커밋 컨벤션
+## 커밋·브랜치·PR
 
-[Conventional Commits](https://www.conventionalcommits.org/) 형식을 따른다. 설명은 한국어로 쓴다.
-
-```
-<type>: <description>
-```
-
-| type | 쓰는 경우 |
-| --- | --- |
-| `feat` | 새 기능, 새 글 |
-| `fix` | 버그 수정 |
-| `docs` | 문서 변경 |
-| `style` | 코드 포맷팅 (기능 변경 없음) |
-| `refactor` | 리팩토링 |
-| `perf` | 성능 개선 |
-| `chore` | 빌드, 패키지, 설정 |
-| `ci` | CI 설정 |
-| `build` | 빌드 시스템 변경 |
-
-예시:
-
-```
-feat: 첫 글 초안 추가
-fix: 글 목록 날짜 정렬 오류 수정
-docs: README에 로컬 실행 방법 보강
-chore: Astro 버전 업데이트
-```
-
-## 브랜치 전략
-
-`main` 하나와 작업 브랜치를 쓴다. `dev` 브랜치는 두지 않는다. `main`에 머지하면 자동으로 발행되고, 머지 전 확인은 PR마다 만들어지는 Cloudflare Pages 미리보기에서 한다.
-
-| 브랜치 | 용도 | 만드는 곳 |
-| --- | --- | --- |
-| `main` | 발행 기준. 직접 커밋하지 않는다 | — |
-| `feat/*` | 새 기능, 새 글 | `main` |
-| `fix/*` | 버그 수정 | `main` |
-| `refactor/*` | 리팩토링 | `main` |
-| `docs/*` | 문서 변경 | `main` |
-| `chore/*` | 빌드, 설정, 패키지 등 | `main` |
-
-- 브랜치 이름은 `<type>/<kebab-case 설명>`으로 쓴다. 예: `feat/first-post`, `docs/project-docs`
-- 작업 브랜치는 PR을 열어 **Squash and merge**로 `main`에 합친다. 스쿼시 커밋 메시지는 커밋 컨벤션을 따른다.
-- 스쿼시 머지한 브랜치는 이어서 쓰지 않는다. 추가 작업은 `main`에서 새 브랜치를 만든다.
-- `main`에는 강제 push하지 않는다.
+[커밋과 브랜치](docs/convention/fe-convention-commit-branch.md)를 따른다. `main`에 머지하면 자동으로 발행된다.
