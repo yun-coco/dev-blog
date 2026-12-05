@@ -1,11 +1,17 @@
 ---
 import I18nKey from "../../i18n/i18nKey";
 import { i18n } from "../../i18n/translation";
-import { getCategoryList } from "../../utils/content-utils";
+import { getCategoryList, getSortedPostsList } from "../../utils/content-utils";
+import { url } from "../../utils/url-utils";
 import ButtonLink from "../control/ButtonLink.astro";
 import WidgetLayout from "./WidgetLayout.astro";
 
 const categories = await getCategoryList();
+const totalCount = (await getSortedPostsList()).length;
+
+const currentPath = decodeURIComponent(Astro.url.pathname);
+// the home list and its numbered pages (/2/, /3/ ...)
+const isAllPosts = currentPath === url("/") || /^\/\d+\/$/.test(currentPath);
 
 const COLLAPSED_HEIGHT = "7.5rem";
 const COLLAPSE_THRESHOLD = 5;
@@ -28,8 +34,12 @@ const style = Astro.props.style;
 	class={className}
 	style={style}
 >
+	<ButtonLink url={url("/")} badge={String(totalCount)} isCurrent={isAllPosts}>
+		전체보기
+	</ButtonLink>
 	{categories.map((c) => (
 		<ButtonLink
+			isCurrent={currentPath.startsWith(decodeURIComponent(c.url))}
 			url={c.url}
 			badge={String(c.count)}
 			label={`View all posts in the ${c.name.trim()} category`}

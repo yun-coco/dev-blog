@@ -8,17 +8,17 @@ const label = i18n(I18nKey.search);
 ---
 
 <blog-search class="contents" data-pagefind-url={url("/pagefind/pagefind.js")}>
-	<div class="hidden lg:flex relative items-center h-11 mr-2 rounded-lg bg-black/[0.04] dark:bg-white/5">
+	<div class="hidden lg:flex relative items-center h-11 mr-2 rounded-lg bg-white/15 focus-within:ring-2 focus-within:ring-white">
 		<Icon
 			name="material-symbols:search"
-			class="absolute ml-3 pointer-events-none text-black/50 dark:text-white/50"
+			class="absolute ml-3 pointer-events-none text-white/80"
 		/>
 		<input
 			type="search"
 			aria-label={label}
 			placeholder={label}
 			aria-controls="search-panel"
-			class="pl-10 pr-3 text-sm bg-transparent h-full w-40 focus:w-60 transition-all"
+			class="pl-10 pr-3 text-sm bg-transparent text-white placeholder:text-white/80 outline-none h-full w-40 focus:w-60 transition-all"
 			data-desktop
 		/>
 	</div>
@@ -28,7 +28,7 @@ const label = i18n(I18nKey.search);
 		aria-controls="search-panel"
 		aria-expanded="false"
 		id="search-switch"
-		class="btn-plain lg:hidden rounded-lg w-11 h-11"
+		class="btn-plain lg:!hidden rounded-lg w-11 h-11"
 	>
 		<Icon name="material-symbols:search" class="text-xl" />
 	</button>

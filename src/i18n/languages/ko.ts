@@ -2,13 +2,13 @@ import Key from "../i18nKey";
 import type { Translation } from "../translation";
 
 export const ko: Translation = {
-	[Key.home]: "홈",
+	[Key.home]: "블로그",
 	[Key.about]: "소개",
 	[Key.archive]: "아카이브",
 	[Key.search]: "검색",
 
-	[Key.tags]: "태그",
-	[Key.categories]: "카테고리",
+	[Key.tags]: "tag",
+	[Key.categories]: "category",
 	[Key.recentPosts]: "최근 게시물",
 
 	[Key.comments]: "댓글",

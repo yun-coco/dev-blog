@@ -1,0 +1,27 @@
+---
+import type { GetStaticPaths } from "astro";
+import Pagination from "../../../components/control/Pagination.astro";
+import PostPage from "../../../components/PostPage.astro";
+import { PAGE_SIZE } from "../../../constants/constants";
+import MainGridLayout from "../../../layouts/MainGridLayout.astro";
+import { getPostGroups } from "../../../utils/content-utils";
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const groups = await getPostGroups((data) => data.tags);
+	return groups.flatMap(([slug, { name, posts }]) =>
+		paginate(posts, {
+			params: { tag: slug },
+			props: { name },
+			pageSize: PAGE_SIZE,
+		}),
+	);
+}) satisfies GetStaticPaths;
+
+const { page, name } = Astro.props;
+const basePath = `/tag/${encodeURIComponent(Astro.params.tag!)}/`;
+---
+
+<MainGridLayout title={name}>
+	<PostPage page={page} />
+	<Pagination class="mx-auto" page={page} basePath={basePath} />
+</MainGridLayout>

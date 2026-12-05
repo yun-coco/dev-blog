@@ -1,6 +1,6 @@
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
-import { getCategoryUrl } from "@utils/url-utils.ts";
+import { getCategoryUrl, toSlug } from "@utils/url-utils.ts";
 import { type CollectionEntry, getCollection } from "astro:content";
 
 // // Retrieve posts and sort them by publication date
@@ -31,6 +31,25 @@ export async function getSortedPosts() {
 
 	return sorted;
 }
+/** Groups posts by URL slug; a post can belong to several groups (tags). */
+export async function getPostGroups(
+	getNames: (data: CollectionEntry<"posts">["data"]) => string[],
+) {
+	const groups = new Map<
+		string,
+		{ name: string; posts: CollectionEntry<"posts">[] }
+	>();
+	for (const post of await getSortedPosts()) {
+		for (const name of getNames(post.data)) {
+			const slug = toSlug(name);
+			const group = groups.get(slug) ?? { name: name.trim(), posts: [] };
+			group.posts.push(post);
+			groups.set(slug, group);
+		}
+	}
+	return [...groups];
+}
+
 export type PostForList = {
 	slug: string;
 	data: CollectionEntry<"posts">["data"];

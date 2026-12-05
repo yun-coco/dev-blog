@@ -16,19 +16,19 @@ export function getPostUrlBySlug(slug: string): string {
 	return url(`/posts/${slug}/`);
 }
 
+/** Turns a tag or category name into one safe URL path segment. */
+export function toSlug(name: string): string {
+	return name.trim().replace(/[\s/\\?#%]+/g, "-");
+}
+
 export function getTagUrl(tag: string): string {
-	if (!tag) return url("/archive/");
-	return url(`/archive/?tag=${encodeURIComponent(tag.trim())}`);
+	if (!tag) return url("/");
+	return url(`/tag/${encodeURIComponent(toSlug(tag))}/`);
 }
 
 export function getCategoryUrl(category: string | null): string {
-	if (
-		!category ||
-		category.trim() === "" ||
-		category.trim().toLowerCase() === i18n(I18nKey.uncategorized).toLowerCase()
-	)
-		return url("/archive/?uncategorized=true");
-	return url(`/archive/?category=${encodeURIComponent(category.trim())}`);
+	const name = category?.trim() || i18n(I18nKey.uncategorized);
+	return url(`/category/${encodeURIComponent(toSlug(name))}/`);
 }
 
 export function getDir(path: string): string {

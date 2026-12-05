@@ -35,10 +35,8 @@ export default defineConfig({
 		}),
 		swup({
 			theme: false,
-			animationClass: "transition-swup-", // see https://swup.js.org/options/#animationselector
-			// the default value `transition-` cause transition delay
-			// when the Tailwind class `transition-all` is used
-			containers: ["main", "#toc"],
+			animationClass: false, // no page transition animation
+			containers: ["main"],
 			smoothScrolling: true,
 			cache: true,
 			preload: true,

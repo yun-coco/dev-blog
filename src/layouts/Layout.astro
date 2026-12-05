@@ -1,4 +1,9 @@
 ---
+import "@fontsource/ibm-plex-sans-kr/400.css";
+import "@fontsource/ibm-plex-sans-kr/500.css";
+import "@fontsource/ibm-plex-sans-kr/700.css";
+import "@fontsource/nanum-gothic-coding/400.css";
+import "@fontsource/nanum-gothic-coding/700.css";
 import "../styles/site.css";
 import "../styles/variables.styl";
 import "../styles/markdown-extend.styl";
@@ -43,7 +48,7 @@ let pageTitle: string;
 if (title) {
 	pageTitle = `${title} - ${siteConfig.title}`;
 } else {
-	pageTitle = `${siteConfig.title} - ${siteConfig.subtitle}`;
+	pageTitle = `${siteConfig.title}: ${siteConfig.subtitle}`;
 }
 
 const favicons: Favicon[] =
@@ -424,9 +429,6 @@ function disableAnimation() {
 	})
 */
 		window.swup.hooks.on("link:click", () => {
-			// Remove the delay for the first time page load
-			document.documentElement.style.setProperty("--content-delay", "0ms");
-
 			// prevent elements from overlapping the navbar
 			if (!bannerEnabled) {
 				return;
@@ -458,12 +460,6 @@ function disableAnimation() {
 			if (heightExtend) {
 				heightExtend.classList.remove("hidden");
 			}
-
-			// Hide the TOC while scrolling back to top
-			const toc = document.getElementById("toc-wrapper");
-			if (toc) {
-				toc.classList.add("toc-not-ready");
-			}
 		});
 		window.swup.hooks.on("page:view", () => {
 			// hide the temp high element when the transition is done
@@ -478,12 +474,6 @@ function disableAnimation() {
 				if (heightExtend) {
 					heightExtend.classList.add("hidden");
 				}
-
-				// Just make the transition looks better
-				const toc = document.getElementById("toc-wrapper");
-				if (toc) {
-					toc.classList.remove("toc-not-ready");
-				}
 			}, 200);
 		});
 	};
@@ -494,7 +484,6 @@ function disableAnimation() {
 	}
 
 	const backToTopBtn = document.getElementById("back-to-top-btn");
-	const toc = document.getElementById("toc-wrapper");
 	const navbar = document.getElementById("navbar-wrapper");
 	function scrollFunction() {
 		const bannerHeight = window.innerHeight * (BANNER_HEIGHT / 100);
@@ -507,17 +496,6 @@ function disableAnimation() {
 				backToTopBtn.classList.remove("hide");
 			} else {
 				backToTopBtn.classList.add("hide");
-			}
-		}
-
-		if (bannerEnabled && toc) {
-			if (
-				document.body.scrollTop > bannerHeight ||
-				document.documentElement.scrollTop > bannerHeight
-			) {
-				toc.classList.remove("toc-hide");
-			} else {
-				toc.classList.add("toc-hide");
 			}
 		}
 
