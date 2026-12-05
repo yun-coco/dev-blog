@@ -7,6 +7,7 @@ import ButtonTag from "../control/ButtonTag.astro";
 import WidgetLayout from "./WidgetLayout.astro";
 
 const tags = await getTagList();
+const currentPath = decodeURIComponent(Astro.url.pathname);
 
 const COLLAPSED_HEIGHT = "7.5rem";
 
@@ -32,6 +33,9 @@ const style = Astro.props.style;
 		{tags.map((t) => (
 			<ButtonTag
 				href={getTagUrl(t.name)}
+				isCurrent={currentPath.startsWith(
+					decodeURIComponent(getTagUrl(t.name)),
+				)}
 				label={`View all posts with the ${t.name.trim()} tag`}
 			>
 				{t.name.trim()}

@@ -4,14 +4,19 @@ interface Props {
 	dot?: boolean;
 	href?: string;
 	label?: string;
+	isCurrent?: boolean;
 }
-const { dot, href, label }: Props = Astro.props;
+const { dot, href, label, isCurrent = false }: Props = Astro.props;
 ---
 
 <a
 	href={href}
 	aria-label={label}
-	class="btn-regular h-8 text-sm px-3 rounded-lg"
+	aria-current={isCurrent ? "page" : undefined}
+	class:list={[
+		"btn-regular h-11 min-w-11 text-sm px-3 border-[1.5px] border-[var(--line)]",
+		{ "!bg-[var(--primary)] !text-[var(--page-bg)]": isCurrent },
+	]}
 >
 	{dot && (
 		<div class="h-1 w-1 bg-[var(--btn-content)] dark:bg-[var(--card-bg)] transition rounded-md mr-2"></div>

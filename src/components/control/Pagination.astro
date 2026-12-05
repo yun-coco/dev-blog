@@ -6,10 +6,11 @@ import { url } from "../../utils/url-utils";
 interface Props {
 	page: Page;
 	class?: string;
-	style?: string;
+	/** First page of the list; page N lives at `${basePath}N/`. */
+	basePath?: string;
 }
 
-const { page, style } = Astro.props;
+const { page, basePath = "/" } = Astro.props;
 
 const HIDDEN = -1;
 
@@ -46,15 +47,12 @@ if (r === page.lastPage - 2) pages.push(page.lastPage - 1);
 if (r < page.lastPage) pages.push(page.lastPage);
 
 const getPageUrl = (p: number) => {
-	if (p === 1) return "/";
-	return `/${p}/`;
+	if (p === 1) return basePath;
+	return `${basePath}${p}/`;
 };
 ---
 
-<div
-	class:list={[className, "flex flex-row gap-3 justify-center"]}
-	style={style}
->
+<div class:list={[className, "flex flex-row gap-3 justify-center"]}>
 	<a
 		href={page.url.prev || ""}
 		aria-label={page.url.prev ? "Previous Page" : null}

@@ -3,15 +3,16 @@ interface Props {
 	badge?: string;
 	url?: string;
 	label?: string;
+	isCurrent?: boolean;
 }
-const { badge, url, label } = Astro.props;
+const { badge, url, label, isCurrent = false } = Astro.props;
 ---
 
-<a href={url} aria-label={label}>
+<a href={url} aria-label={label} aria-current={isCurrent ? "page" : undefined}>
 	<button
 		class:list={`
             w-full
-            h-10
+            h-11
             rounded-lg
             bg-none
             hover:bg-[var(--btn-plain-bg-hover)]
@@ -27,7 +28,15 @@ const { badge, url, label } = Astro.props;
         `}
 	>
 		<div class="flex items-center justify-between relative mr-2">
-			<div class="overflow-hidden text-left whitespace-nowrap overflow-ellipsis">
+			<div
+				class:list={[
+					"overflow-hidden text-left whitespace-nowrap overflow-ellipsis",
+					{
+						"font-bold underline underline-offset-4 text-[var(--primary)]":
+							isCurrent,
+					},
+				]}
+			>
 				<slot />
 			</div>
 			{badge !== undefined && badge !== null && badge !== "" && (

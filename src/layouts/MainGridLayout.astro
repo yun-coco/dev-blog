@@ -22,6 +22,8 @@ interface Props {
 	lang?: string;
 	setOGTypeArticle?: boolean;
 	headings?: MarkdownHeading[];
+	/** Categories and tags on the left; turned off for the about page. */
+	sidebar?: boolean;
 }
 
 const {
@@ -31,14 +33,16 @@ const {
 	lang,
 	setOGTypeArticle,
 	headings = [],
+	sidebar = true,
 } = Astro.props;
+const hasToc = siteConfig.toc.enable && headings.length > 0;
 const hasBannerCredit =
 	siteConfig.banner.enable && siteConfig.banner.credit.enable;
 const hasBannerLink = !!siteConfig.banner.credit.url;
 
 const mainPanelTop = siteConfig.banner.enable
 	? `calc(${BANNER_HEIGHT}vh - ${MAIN_PANEL_OVERLAPS_BANNER_HEIGHT}rem)`
-	: "5.5rem";
+	: "6rem";
 ---
 
 <Layout
@@ -52,8 +56,7 @@ const mainPanelTop = siteConfig.banner.enable
 	<slot slot="head" name="head" />
 	<div
 		id="top-row"
-		class="z-50 pointer-events-none relative transition-all duration-700 max-w-[var(--page-width)] px-0 md:px-4 mx-auto"
-		class:list={[""]}
+		class="z-50 pointer-events-none relative transition-all duration-700 w-full"
 	>
 		<div
 			id="navbar-wrapper"
@@ -89,97 +92,182 @@ const mainPanelTop = siteConfig.banner.enable
 	>
 		<!-- The pointer-events-none here prevent blocking the click event of the TOC -->
 		<div class="relative max-w-[var(--page-width)] mx-auto pointer-events-auto">
-			<div
-				id="main-grid"
-				class="transition duration-700 w-full left-0 right-0 grid grid-cols-[17.5rem_auto] grid-rows-[auto_1fr_auto] lg:grid-rows-[auto]
-    mx-auto gap-4 px-0 md:px-4"
-			>
-				<!-- Banner image credit -->
-				{hasBannerCredit && (
-					<a
-						href={siteConfig.banner.credit.url}
-						id="banner-credit"
-						target="_blank"
-						rel="noopener"
-						aria-label="Visit image source"
+			<!-- Swup replaces <main>, so everything that differs per page lives inside it -->
+			<main id="swup-container">
+				<div
+					id="main-grid"
+					class:list={[
+						"transition duration-700 w-full grid mx-auto px-4 gap-x-9 lg:gap-x-[3.75rem] gap-y-4 md:gap-y-8",
+						sidebar
+							? "grid-cols-[minmax(0,1fr)] md:grid-cols-[13rem_minmax(0,1fr)] lg:grid-cols-[15rem_minmax(0,1fr)]"
+							: "justify-center grid-cols-[minmax(0,46rem)]",
+					]}
+				>
+					<!-- Banner image credit -->
+					{hasBannerCredit && (
+						<a
+							href={siteConfig.banner.credit.url}
+							id="banner-credit"
+							target="_blank"
+							rel="noopener"
+							aria-label="Visit image source"
+							class:list={[
+								"group transition-all absolute flex justify-center items-center rounded-full " +
+									"px-3 right-4 -top-[3.25rem] bg-black/60 hover:bg-black/70 h-9",
+								{ "hover:pr-9 active:bg-black/80": hasBannerLink },
+							]}
+						>
+							<Icon
+								class="text-white/75 text-[1.25rem] mr-1"
+								name="material-symbols:copyright-outline-rounded"
+							/>
+							<div class="text-white/75 text-xs">
+								{siteConfig.banner.credit.text}
+							</div>
+							<Icon
+								class:list={[
+									"transition absolute text-[oklch(0.75_0.14_var(--hue))] right-4 text-[0.75rem] opacity-0",
+									{ "group-hover:opacity-100": hasBannerLink },
+								]}
+								name="fa6-solid:arrow-up-right-from-square"
+							/>
+						</a>
+					)}
+
+					{sidebar && (
+						<>
+							<button
+								type="button"
+								popovertarget="sidebar-drawer"
+								class="md:hidden justify-self-start min-h-11 px-4 font-head font-bold text-[var(--primary)] border-[1.5px] border-[var(--primary)]"
+							>
+								▸ menu
+							</button>
+							{/* a drawer below 768px, a normal left column from there up */}
+							<div
+								id="sidebar-drawer"
+								popover
+								class="md:col-start-1 md:row-start-1"
+							>
+								<SideBar class="md:h-full" />
+								<button
+									type="button"
+									popovertarget="sidebar-drawer"
+									popovertargetaction="hide"
+									class="md:hidden w-full min-h-11 font-head font-bold text-[var(--primary)] border-[1.5px] border-[var(--primary)]"
+								>
+									✕ 닫기
+								</button>
+							</div>
+						</>
+					)}
+
+					<div
+						id="content-wrapper"
 						class:list={[
-							"group onload-animation transition-all absolute flex justify-center items-center rounded-full " +
-								"px-3 right-4 -top-[3.25rem] bg-black/60 hover:bg-black/70 h-9",
-							{ "hover:pr-9 active:bg-black/80": hasBannerLink },
+							"min-w-0",
+							{ "md:col-start-2 md:row-start-1": sidebar },
+							// keep text clear of the TOC lines at the right edge
+							{ "pr-6": hasToc },
 						]}
 					>
-						<Icon
-							class="text-white/75 text-[1.25rem] mr-1"
-							name="material-symbols:copyright-outline-rounded"
-						/>
-						<div class="text-white/75 text-xs">
-							{siteConfig.banner.credit.text}
-						</div>
-						<Icon
-							class:list={[
-								"transition absolute text-[oklch(0.75_0.14_var(--hue))] right-4 text-[0.75rem] opacity-0",
-								{ "group-hover:opacity-100": hasBannerLink },
-							]}
-							name="fa6-solid:arrow-up-right-from-square"
-						/>
-					</a>
-				)}
-
-				<SideBar
-					class="mb-4 row-start-2 row-end-3 col-span-2 lg:row-start-1 lg:row-end-2 lg:col-span-1 lg:max-w-[17.5rem] onload-animation"
-					headings={headings}
-				/>
-
-				<main
-					id="swup-container"
-					class="transition-swup-fade col-span-2 lg:col-span-1 overflow-hidden"
-				>
-					<div id="content-wrapper" class="onload-animation">
-						<!-- the overflow-hidden here prevent long text break the layout-->
-						<!-- make id different from windows.swup global property -->
 						<slot />
-						<div class="footer col-span-2 onload-animation hidden lg:block">
-							<Footer />
-						</div>
 					</div>
-				</main>
 
-				<div class="footer col-span-2 onload-animation block lg:hidden">
-					<Footer />
+					{hasToc && (
+						<aside id="toc">
+							{/* short lines until hovered (or tapped), then the full list */}
+							<div id="toc-inner-wrapper" tabindex="0" aria-label="목차">
+								<div class="toc-title font-head font-bold px-2 pb-1">목차</div>
+								<TOC headings={headings} />
+							</div>
+						</aside>
+					)}
 				</div>
+			</main>
+
+			<div class="footer">
+				<Footer />
 			</div>
 
 			<BackToTop />
 		</div>
 	</div>
-
-	<!-- The things that should be under the banner, only the TOC for now -->
-	<div class="absolute w-full z-0 hidden 2xl:block">
-		<div class="relative max-w-[var(--page-width)] mx-auto">
-			<!-- TOC component -->
-			{siteConfig.toc.enable && (
-				<div
-					id="toc-wrapper"
-					class:list={[
-						"hidden lg:block transition absolute top-0 -right-[var(--toc-width)] w-[var(--toc-width)] items-center",
-						{ "toc-hide": siteConfig.banner.enable },
-					]}
-				>
-					<div
-						id="toc-inner-wrapper"
-						class="fixed top-14 w-[var(--toc-width)] h-[calc(100vh_-_20rem)] overflow-y-scroll overflow-x-hidden hide-scrollbar"
-					>
-						<div id="toc" class="w-full h-full transition-swup-fade">
-							<div class="h-8 w-full"></div>
-							<TOC headings={headings} />
-							<div class="h-8 w-full"></div>
-						</div>
-					</div>
-				</div>
-			)}
-
-			<!-- #toc needs to exist for Swup to work normally -->
-			{!siteConfig.toc.enable && <div id="toc"></div>}
-		</div>
-	</div>
 </Layout>
+
+<script>
+	// Open the TOC while a mouse is over it. CSS :hover is not used because touch
+	// screens keep it "stuck" after a tap, so the list would never close.
+	document.addEventListener("pointerover", (event) => {
+		if (event.pointerType !== "mouse") return;
+		const wrapper = document.getElementById("toc-inner-wrapper");
+		wrapper?.toggleAttribute(
+			"data-open",
+			wrapper.contains(event.target as Node),
+		);
+	});
+
+	// Touch screens have no hover: a tap on the TOC lines opens the list, and
+	// picking an entry or tapping elsewhere closes it again.
+	document.addEventListener("click", (event) => {
+		const wrapper = document.getElementById("toc-inner-wrapper");
+		if (!wrapper) return;
+		const target = event.target as Element;
+		if (target.closest("#toc") && !target.closest("#toc a")) {
+			if (matchMedia("(hover: none)").matches)
+				wrapper.focus({ preventScroll: true });
+		} else if (wrapper.contains(document.activeElement)) {
+			(document.activeElement as HTMLElement).blur();
+		}
+	});
+
+	// "Back to list" returns to the list the reader came from (a category, a tag,
+	// page 2 ...), or to all posts when the post was opened directly.
+	const listPath = /^\/(\d+\/|category\/.*|tag\/.*)?$/;
+	function rememberList() {
+		if (listPath.test(location.pathname)) {
+			sessionStorage.setItem("lastList", location.pathname);
+			return;
+		}
+		const lastList = sessionStorage.getItem("lastList") ?? "/";
+		document
+			.querySelectorAll<HTMLAnchorElement>("a[data-back-to-list]")
+			.forEach((link) => link.setAttribute("href", lastList));
+	}
+	rememberList();
+	const isBackLink = (element?: Element) =>
+		!!element?.closest("a[data-back-to-list]");
+	function watchVisits() {
+		window.swup.hooks.on("page:view", rememberList);
+		// The scroll plugin remembers each page's position but forgets it when a link
+		// is clicked. Keep it for the back button, and jump there without motion.
+		const scrollPlugin = window.swup.findPlugin("SwupScrollPlugin") as
+			| { options: { shouldResetScrollPosition: (link: Element) => boolean } }
+			| undefined;
+		if (scrollPlugin)
+			scrollPlugin.options.shouldResetScrollPosition = (link) =>
+				!isBackLink(link);
+		type Visit = { trigger: { el?: Element }; scroll: { animate: boolean } };
+		window.swup.hooks.on("visit:start", (visit: Visit) => {
+			if (isBackLink(visit.trigger.el)) visit.scroll.animate = false;
+		});
+	}
+	if (window.swup?.hooks) watchVisits();
+	else document.addEventListener("swup:enable", watchVisits);
+
+	function closeDrawer() {
+		document
+			.querySelector<HTMLElement>("#sidebar-drawer:popover-open")
+			?.hidePopover();
+	}
+	// A link to the page already shown does not replace <main>, so close by hand.
+	document.addEventListener("click", (event) => {
+		if (
+			event.target instanceof Element &&
+			event.target.closest("#sidebar-drawer a")
+		)
+			closeDrawer();
+	});
+	// An open drawer would float over the left column after widening the window.
+	matchMedia("(min-width: 768px)").addEventListener("change", closeDrawer);
+</script>
