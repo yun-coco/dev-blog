@@ -8,7 +8,7 @@ import type {
 import { LinkPreset } from "./types/config";
 
 export const siteConfig: SiteConfig = {
-	title: "coco-log",
+	title: "yuncoco-dev",
 	subtitle: "yuncoco 개발 노트",
 	lang: "ko", // Language code, e.g. 'en', 'zh_CN', 'ja', etc.
 	themeColor: {
@@ -53,7 +53,7 @@ export const navBarConfig: NavBarConfig = {
 
 export const profileConfig: ProfileConfig = {
 	avatar: "",
-	name: "coco-log",
+	name: "yuncoco-dev",
 	bio: "개발하면서 배운 것과 문제를 해결한 과정",
 	links: [
 		{
