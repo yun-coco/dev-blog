@@ -19,7 +19,7 @@
 
 Astro를 선택한 직접적인 이유는 **콘텐츠 관리부터 정적 발행까지 블로그에 필요한 기능이 갖춰져 있어 첫 공개까지 구현할 양을 줄일 수 있기 때문**이다. 빌드 시 만든 HTML에 본문이 들어 있어 검색 엔진이 읽기 쉽다는 점도 고려했다. Hugo와 Jekyll은 후보로 비교했으며, 각각을 제외할 별도 조건은 정하지 않았다.
 
-기본 디자인을 확인한 뒤 전환을 결정했다. Fuwari는 사이드바와 글 목록, Pagefind 검색과 단일 카테고리를 기본 제공한다. 화면은 Astro Theme Pure를 참고해 색상, 타이포그래피, 여백을 조정했다. 상위·하위 카테고리는 이후에 추가한다.
+기본 디자인을 확인한 뒤 전환을 결정했다. Fuwari는 사이드바와 글 목록, Pagefind 검색과 단일 카테고리를 기본 제공한다. 화면은 설계 도면을 주제로 색상, 타이포그래피, 레이아웃을 새로 잡았다. 상위·하위 카테고리는 이후에 추가한다.
 
 #### 참고 실험 · AI 개발 토큰 비용
 
@@ -47,7 +47,7 @@ GitHub Pages와 Vercel도 후보였다. GitHub Pages는 GitHub와 함께 정적 
 | 항목      | 선택                           | 이유                                                                                                                       |
 | ------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | 프레임워크   | Astro                        | 글을 빌드 시 정적 HTML로 생성한다. 검색 엔진이 본문을 읽기 쉽고, 검색처럼 상호작용이 필요한 곳에 JavaScript를 사용할 수 있다.                                         |
-| 블로그 템플릿 | Fuwari와 Pure 스타일 참고         | Fuwari의 글 목록, 사이드바, 검색과 단일 카테고리를 쓰고 Pure의 색상과 여백을 참고한다.                                    |
+| 블로그 템플릿 | Fuwari와 자체 스타일              | Fuwari의 글 목록, 사이드바, 검색과 단일 카테고리를 쓰고 색상과 레이아웃은 설계 도면 스타일로 바꾼다.                              |
 | 글 관리    | Markdown/MDX와 GitHub         | 글 파일과 변경 이력을 저장소에 보관하고 PR에서 글과 UI 변경을 함께 검토할 수 있다. Astro Content Collections가 제목, 날짜 같은 글 메타데이터를 검증한다.                   |
 | 검색      | Pagefind                     | Fuwari에 포함되어 있고, 빌드 결과에서 검색 인덱스를 만든다. 제목과 본문을 검색하는 데 별도 검색 서버가 필요 없다.                                                |
 | 배포      | Cloudflare Pages의 GitHub 연동  | 정적 빌드 결과를 호스팅하면서 PR 미리보기와 `main` 배포를 같은 서비스에서 처리할 수 있다. 머지 전에 실제로 렌더링된 글과 화면을 확인할 수 있는 구성을 선택했다.                         |
@@ -69,4 +69,4 @@ GitHub Pages와 Vercel도 후보였다. GitHub Pages는 GitHub와 함께 정적 
 - [로컬 실행 및 배포 설정](../README.md)
 - [Cloudflare Pages Git 연동](https://developers.cloudflare.com/pages/configuration/git-integration/) · [giscus](https://giscus.app/ko)
 
-- [Fuwari](https://github.com/saicaca/fuwari) · [Astro Theme Pure](https://github.com/cworld1/astro-theme-pure)
+- [Fuwari](https://github.com/saicaca/fuwari)
