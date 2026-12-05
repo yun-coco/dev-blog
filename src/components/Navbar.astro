@@ -32,10 +32,7 @@ let links: NavBarLink[] = navBarConfig.links.map(
 			href={url("/")}
 			class="header-control btn-plain scale-animation rounded-lg h-11 px-3 text-lg font-bold whitespace-nowrap active:scale-95"
 		>
-			<span>
-				{siteConfig.title}
-				<span class="hidden md:inline">: {siteConfig.subtitle}</span>
-			</span>
+			{siteConfig.title}
 		</a>
 		<div class="hidden md:flex">
 			{links.map((l) => {
